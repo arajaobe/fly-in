@@ -23,7 +23,7 @@ The program:
 | `zone=blocked` | Inaccessible, never used. |
 | `max_drones=N` | Max number of drones in a hub at the same time (default `1`; the start and end hubs accept the whole fleet). |
 | `max_link_capacity=N` | Max number of drones using one connection in the same turn (default `1`). |
-| `color=...` | Color of the hub in the visualisation. |
+| `color=...` | Color of the hub in the visualisation: any single word (unknown names are drawn gray). |
 
 ### Project structure
 
@@ -48,7 +48,7 @@ The program:
 
 - Python **3.10+**
 - `pygame 2.6.1` (installed automatically by the Makefile)
-- `flake8 7.4.1` and `mypy 2.4.1` (installed automatically by the Makefile)
+- `flake8 7.4.1`, `flake8-docstrings 1.7.0` (checks the PEP 257 docstrings) and `mypy 2.4.1` (installed automatically by the Makefile)
 - A graphical environment (the visualisation opens a 1900×800 window)
 
 ### Installation
@@ -102,7 +102,7 @@ connection: path_a-goal
 ```
 
 - `#` starts a comment (full line or end of line); blank lines are ignored.
-- Hub names cannot contain `-` and must be unique; two hubs cannot share the same coordinates.
+- Hub names cannot contain `-` and must be unique. Coordinates are integers; two hubs may share the same coordinates.
 - `nb_drones`, `max_drones` and `max_link_capacity` must be positive integers (`max_drones` is ignored on the start and end hubs).
 - A connection can only use hubs that were defined **above** it, and cannot be duplicated (`a-b` and `b-a` are the same connection).
 - Invalid files are rejected with an explicit message including the line number.
@@ -247,6 +247,6 @@ Together with the terminal output, this makes it easy to check visually that cap
 
 AI (Claude) was used as a tool for gathering ideas:
 
-- **README.md**: the structure of this file were generated with AI from the project source code.
-- Failing case (for example: understanding Dijkstra with multiple predecessors, Pygame interpolation, docstrings.)
+- **README.md**: the structure of this file was generated with AI from the project source code.
+- **Understanding concepts**: Dijkstra with multiple predecessors, Pygame interpolation, docstrings.
 - **Code review and refactoring**: AI checked the project against the subject, found bugs (one-way connections, capacity errors, output format) and helped refactor the code into clearer classes and names.

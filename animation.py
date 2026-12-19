@@ -365,11 +365,12 @@ class DroneAnimation:
 
     def _draw_zone(self, zone: Zone, drones_inside: int,
                    name_below: bool) -> None:
-        """Draw a zone: colored disc, a ring showing its type, the number
-        of drones inside, and its name if names are shown.
+        """Draw one zone with its type ring, drone count and name.
 
-        Only the start and end names are written unless the user pressed
-        N, so that big maps do not get crowded with labels.
+        The zone is a colored disc; priority and restricted zones get a
+        ring, blocked zones a cross. Only the start and end names are
+        written unless the user pressed N, so that big maps do not get
+        crowded with labels.
 
         Args:
             zone: The zone to draw.

@@ -47,7 +47,6 @@ class MapParser:
         self.end: Zone | None = None
         self.zones: dict[str, Zone] = {}
         self.connections: list[Connection] = []
-        self._used_coordinates: set[tuple[int, int]] = set()
         self._used_pairs: set[frozenset[str]] = set()
 
     def parse(self) -> Network:
@@ -169,11 +168,6 @@ class MapParser:
             raise MapError(f"zone '{name}' is defined twice", line_number)
         x = self._integer(x_text, "x", line_number)
         y = self._integer(y_text, "y", line_number)
-        if (x, y) in self._used_coordinates:
-            raise MapError(
-                f"another zone already uses coordinates ({x}, {y})",
-                line_number,
-            )
 
         zone_type = metadata.get("zone", "normal")
         if zone_type not in ZONE_TYPES:
@@ -182,9 +176,8 @@ class MapParser:
                 f"(expected one of: {', '.join(ZONE_TYPES)})",
                 line_number,
             )
+        # any single-word color is accepted; unknown ones are drawn gray
         color = metadata.get("color", DEFAULT_COLORS[key])
-        if not color.isalnum():
-            raise MapError(f"invalid color '{color}'", line_number)
         max_drones = 1
         if key == "hub":
             # max_drones is ignored on the start and end zones
@@ -202,7 +195,6 @@ class MapParser:
                 raise MapError("'end_hub' is defined twice", line_number)
             self.end = zone
         self.zones[name] = zone
-        self._used_coordinates.add((x, y))
 
     def _parse_connection(self, value: str, line_number: int) -> None:
         """Read a 'connection' line.
