@@ -250,4 +250,3 @@ AI (Claude) was used as a tool for gathering ideas:
 
 - **README.md**: the structure of this file was generated with AI from the project source code.
 - **Understanding concepts**: Dijkstra with multiple predecessors, Pygame interpolation, docstrings.
-- **Code review and refactoring**: AI checked the project against the subject, found bugs (one-way connections, capacity errors, output format) and helped refactor the code into clearer classes and names.
