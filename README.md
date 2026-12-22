@@ -74,6 +74,7 @@ python3 fly_in.py maps/easy/01_linear_path.txt
 
 If `MAP` is not given, `make run` uses `maps/easy/01_linear_path.txt`.
 Without the Makefile, the map file argument is mandatory (`python3 fly_in.py` alone prints the usage).
+If pygame is not installed (for example when `python3` is not the venv's), the moves are still printed, then `ERROR: the module 'pygame' is not installed, run 'make install' first` (exit status 1).
 
 ### Other Makefile rules
 

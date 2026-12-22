@@ -176,11 +176,9 @@ class MapParser:
                 f"(expected one of: {', '.join(ZONE_TYPES)})",
                 line_number,
             )
-        # any single-word color is accepted; unknown ones are drawn gray
         color = metadata.get("color", DEFAULT_COLORS[key])
         max_drones = 1
         if key == "hub":
-            # max_drones is ignored on the start and end zones
             max_drones = self._positive_integer(
                 metadata.get("max_drones", "1"), "max_drones", line_number
             )

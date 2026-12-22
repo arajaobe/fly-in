@@ -116,7 +116,7 @@ class TurnScheduler:
             connection_full = (drones_on_connection.get(connection.name, 0)
                                >= connection.capacity)
             if zone_full or connection_full:
-                continue  # the drone waits
+                continue
 
             self.drones_in_zone[origin] -= 1
             self.drones_in_zone[destination] += 1

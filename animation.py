@@ -27,7 +27,6 @@ SPRITE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 Color = tuple[int, int, int]
 Point = tuple[float, float]
 
-# Window theme
 BACKGROUND: Color = (24, 26, 38)
 GRID: Color = (31, 34, 49)
 PANEL_BACKGROUND: Color = (32, 35, 51)
@@ -41,7 +40,6 @@ RUNNING: Color = (92, 212, 135)
 PAUSED: Color = (255, 112, 96)
 FINISHED: Color = (110, 196, 255)
 
-# Zone types
 TYPE_RINGS: dict[str, Color] = {
     "priority": (250, 204, 84),
     "restricted": (255, 112, 96),
@@ -49,8 +47,6 @@ TYPE_RINGS: dict[str, Color] = {
 BLOCKED_FILL: Color = (62, 64, 80)
 BLOCKED_CROSS: Color = (150, 152, 170)
 
-# Softer shades for the color names of the map files. The zone keeps
-# the color given by the map, drawn with a shade that suits the theme.
 ZONE_PALETTE: dict[str, Color] = {
     "red": (235, 87, 87),
     "darkred": (176, 52, 64),
@@ -137,8 +133,6 @@ class DroneAnimation:
         self.used_connections = [{move.connection for move in moves}
                                  for moves in turns]
 
-    # ----- preparation -------------------------------------------------
-
     def _fit_to_window(self) -> tuple[float, float, float]:
         """Compute the scale and offsets that center the map.
 
@@ -218,8 +212,6 @@ class DroneAnimation:
                 counts[zone_name] += 1
         return counts
 
-    # ----- coordinates -------------------------------------------------
-
     def _to_pixels(self, point: Point) -> tuple[int, int]:
         """Convert a map position to a screen position.
 
@@ -258,8 +250,6 @@ class DroneAnimation:
         """
         return (start[0] + progress * (end[0] - start[0]),
                 start[1] + progress * (end[1] - start[1]))
-
-    # ----- main loop ---------------------------------------------------
 
     def run(self) -> None:
         """Play every turn, then keep showing the end until the user quits."""
@@ -304,8 +294,6 @@ class DroneAnimation:
                 self.speed_index = max(self.speed_index - 1, 0)
         return True
 
-    # ----- drawing -----------------------------------------------------
-
     def _draw_frame(self, finished: bool) -> None:
         """Draw one frame of the animation.
 
@@ -321,8 +309,6 @@ class DroneAnimation:
         self._draw_connections(set() if finished
                                else self.used_connections[self.turn])
         for zone in self.network.zones.values():
-            # names go below on even x, above on odd x, so that zones
-            # side by side do not write their names on top of each other
             self._draw_zone(zone, counts[zone.name], zone.x % 2 == 0)
         self._draw_drones()
         self._draw_panel(counts[self.network.end.name], finished)
@@ -583,8 +569,6 @@ class DroneAnimation:
             self._draw_text_left(note, (left, notes_top + 22 + index * 20),
                                  self.small_font, MUTED_TEXT)
 
-    # ----- small drawing helpers ---------------------------------------
-
     def _zone_color(self, zone: Zone) -> Color:
         """Get the fill color of a zone from its 'color' metadata.
 
@@ -663,7 +647,6 @@ class DroneAnimation:
         length = math.hypot(dx, dy)
         if length == 0:
             return
-        # half-width vector, perpendicular to the line
         nx, ny = -dy / length * width / 2, dx / length * width / 2
         corners = [(round(start[0] + nx), round(start[1] + ny)),
                    (round(end[0] + nx), round(end[1] + ny)),

@@ -5,7 +5,6 @@ Usage: python3 fly_in.py <map_file>
 
 import sys
 
-from animation import DroneAnimation
 from map_parser import MapError, MapParser
 from route_planner import RoutePlanner, RoutingError
 from scheduler import Move, TurnScheduler
@@ -30,6 +29,10 @@ class FlyIn:
             self.simulate(arguments[1])
         except KeyboardInterrupt:
             print("\nThe program was stopped by the user.")
+        except ModuleNotFoundError as error:
+            print(f"ERROR: the module '{error.name}' is not installed, "
+                  "run 'make install' first")
+            return 1
         except (MapError, RoutingError) as error:
             print(f"ERROR: {error}")
             return 1
@@ -42,7 +45,8 @@ class FlyIn:
         """Parse the map, plan the routes, print the turns, then animate.
 
         The turns are printed before the window opens, so the output is
-        shown even if no display is available.
+        shown even if no display is available. The animation module is
+        imported only here, so a missing pygame does not hide the output.
 
         Args:
             map_path: Path of the map file.
@@ -51,6 +55,7 @@ class FlyIn:
         routes = RoutePlanner(network).plan()
         turns = TurnScheduler(network, routes).run()
         self.print_turns(turns)
+        from animation import DroneAnimation
         DroneAnimation(network, turns).run()
 
     def print_turns(self, turns: list[list[Move]]) -> None:
